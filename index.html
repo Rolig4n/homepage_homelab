@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Homelab & Projetos</title>
+<meta name="claude:search" content="Página inicial pessoal de um domínio de homelab com três seções navegáveis por um menu superior: Homelab (carrossel de containers Docker e botões de acesso rápido aos serviços), PGDT (jogo de cartas colecionáveis em desenvolvimento, com link de financiamento) e um projeto de monitoramento remoto em pesquisa. Visual escuro, minimalista, estilo painel técnico/dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg: #0b0d11;
+    --bg-alt: #11141a;
+    --surface: #161a21;
+    --surface-2: #1d222b;
+    --border: #262c37;
+    --text: #e7eaf0;
+    --text-dim: #8d96a7;
+    --accent: #5eead4;
+    --accent-2: #a78bfa;
+    --accent-pgdt: #f472b6;
+    --accent-mon: #60a5fa;
+    --font-head: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      color-scheme: light;
+      --bg:#f4f5f7; --bg-alt:#ffffff; --surface:#ffffff; --surface-2:#eef0f3;
+      --border:#dde1e7; --text:#151821; --text-dim:#5a6273;
+    }
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --bg:#f4f5f7; --bg-alt:#ffffff; --surface:#ffffff; --surface-2:#eef0f3;
+    --border:#dde1e7; --text:#151821; --text-dim:#5a6273;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top: calc(64px + env(safe-area-inset-top,0px));}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--font-head);
+    padding-top: env(safe-area-inset-top,0px);
+    padding-bottom: env(safe-area-inset-bottom,0px);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
+    background: rgba(11,13,17,0.85); z-index:50;
+  }
+  a{color:inherit;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:40;
+    top: env(safe-area-inset-top,0px);
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:14px 24px;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .brand{ font-weight:700; letter-spacing:.5px; font-size:17px; display:flex; gap:8px; align-items:center;}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent); box-shadow:0 0 10px var(--accent);}
+  .nav-links{display:flex; gap:4px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    padding:8px 14px; border-radius:999px; font-size:14px; font-weight:500;
+    text-decoration:none; color:var(--text-dim); transition:.15s;
+  }
+  .nav-links a:hover{ color:var(--text); background:var(--surface-2); }
+  .theme-btn{
+    border:1px solid var(--border); background:var(--surface); color:var(--text);
+    width:36px; height:36px; border-radius:999px; cursor:pointer; font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  @media (max-width:640px){
+    .nav-links{ gap:0; overflow-x:auto; }
+    .nav-links a{ padding:8px 10px; font-size:13px; white-space:nowrap;}
+    .brand span.full{display:none;}
+  }
+
+  section{ padding:72px 24px; border-bottom:1px solid var(--border); }
+  .wrap{ max-width:1080px; margin:0 auto; }
+  .eyebrow{
+    font-family:var(--font-mono); text-transform:uppercase; letter-spacing:2px;
+    font-size:12px; color:var(--text-dim); margin:0 0 8px;
+  }
+  h1.section-title{ font-size:clamp(28px,4vw,40px); margin:0 0 6px; }
+  .section-sub{ color:var(--text-dim); margin:0 0 36px; max-width:560px; line-height:1.5;}
+
+  /* HOMELAB */
+  #homelab{ background: var(--bg); }
+  .block-label{
+    font-family:var(--font-mono); font-size:13px; color:var(--text-dim);
+    text-transform:uppercase; letter-spacing:1px; margin:20px 0 15px;
+  }
+  .carousel-wrap{ position:relative; margin-bottom:52px;}
+  .carousel{
+    display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:4px 4px 14px; scrollbar-width:thin;
+  }
+  .carousel::-webkit-scrollbar{height:6px;}
+  .carousel::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+  .container-card{
+    flex:0 0 220px; scroll-snap-align:start;
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px;
+  }
+  .container-card .row{ display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .status-dot{width:9px;height:9px;border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399;}
+  .status-dot.warn{background:#fbbf24; box-shadow:0 0 8px #fbbf24;}
+  .status-dot.off{background:#64748b; box-shadow:none;}
+  .container-card .name{ font-weight:600; font-size:15px; }
+  .container-card .meta{ font-family:var(--font-mono); font-size:12px; color:var(--text-dim); line-height:1.7;}
+  .carousel-nav{ display:flex; gap:8px; justify-content:flex-end; margin:-38px 4px 24px; position:relative; z-index:2;}
+  .carousel-nav button{
+    width:32px;height:32px;border-radius:50%; border:1px solid var(--border);
+    background:var(--bg-alt); color:var(--text); cursor:pointer;
+  }
+
+  .services-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  }
+  @media (max-width:720px){ .services-grid{ grid-template-columns:repeat(2,1fr);} }
+  .service-btn{
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    padding:20px 10px; border-radius:var(--radius);
+    background:var(--surface); border:1px solid var(--border);
+    text-decoration:none; color:var(--text); transition:.15s;
+  }
+  .service-btn:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .service-icon{
+    width:44px;height:44px;border-radius:12px; background:var(--surface-2);
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+    overflow:hidden;
+  }
+  .service-icon img{ width:100%; height:100%; object-fit:cover; }
+  .service-name{ font-size:13px; font-weight:600; }
+  .service-url{ font-family:var(--font-mono); font-size:11px; color:var(--text-dim); }
+
+  /* PROJECT SECTIONS */
+  .project-section{
+    position:relative; overflow:hidden; min-height:420px;
+    display:flex; align-items:center;
+  }
+  .project-bg{
+    position:absolute; inset:0; z-index:0;
+  }
+  .project-bg.pgdt{
+    background:
+      radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent-pgdt) 35%, transparent), transparent 55%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 22px),
+      linear-gradient(160deg,#1a0f1a,#120a14 60%, #0b0d11);
+  }
+  .project-bg.mon{
+    background:
+      radial-gradient(circle at 80% 30%, color-mix(in srgb, var(--accent-mon) 30%, transparent), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 24px),
+      linear-gradient(160deg,#0b1522,#0a0f16 60%, #0b0d11);
+  }
+  .project-bg::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(0deg, var(--bg) 0%, transparent 35%);
+  }
+  .project-content{ position:relative; z-index:1; padding:0 24px; width:100%; }
+  .project-content .wrap{ max-width:620px; }
+  .tag-pill{
+    display:inline-block; font-family:var(--font-mono); font-size:12px;
+    padding:4px 12px; border-radius:999px; margin-bottom:16px;
+    border:1px solid var(--border); color:var(--text-dim);
+  }
+  .project-title{ font-size:clamp(30px,5vw,46px); margin:0 0 14px; }
+  .project-desc{ color:var(--text-dim); line-height:1.6; margin:0 0 28px; }
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px; border-radius:999px; font-weight:600; font-size:14px;
+    text-decoration:none; border:1px solid transparent;
+  }
+  .cta-btn.pgdt{ background:var(--accent-pgdt); color:#1a0a12; }
+  .cta-btn.mon{ background:var(--accent-mon); color:#06111f; }
+  .cta-btn:hover{ filter:brightness(1.08); }
+  .dev-badge{
+    font-family:var(--font-mono); font-size:11px; color:var(--text-dim);
+    margin-top:18px; display:flex; align-items:center; gap:8px;
+  }
+  .dev-badge .pulse{
+    width:7px;height:7px;border-radius:50%; background:currentColor; opacity:.7;
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+  footer{ padding:32px 24px; text-align:center; color:var(--text-dim); font-size:13px; font-family:var(--font-mono); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="dot"></span><span class="full">HIAGO R. Batista</span><span style="display:none"></span></div>
+  <ul class="nav-links">
+    <li><a href="#homelab">Homelab</a></li>
+    <li><a href="#pgdt">PGDT</a></li>
+    <li><a href="#monitoramento">Projeto</a></li>
+  </ul>
+  <button class="theme-btn" id="themeToggle" title="Alternar tema">🌓</button>
+</nav>
+
+<!-- SEÇÃO 1: HOMELAB -->
+<section id="homelab">
+  <div class="wrap">
+    <p class="eyebrow">Seção 01</p>
+    <h1 class="section-title">Homelab</h1>
+    <p class="section-sub">Visão geral dos containers em execução e acesso rápido aos serviços publicados.</p>
+    <h2 class="section-sub">Todos containers foram dimensionados e selecionados para operar de forma efiente para entregar, musica, filmes, podcast e armazenamento em nuvem.</h2>
+    <p class="section-sub">Com base em tutoriais no Youtube, posts no reddit e uma pesquisa na IA.</p>
+
+    <p class="block-label">Containers rodando</p>
+    <div class="carousel-wrap">
+      <div class="carousel" id="containerCarousel">
+        <!-- Troque estes cards pelos seus containers reais -->
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">jellyfin</span></div>
+          <div class="meta">imagem: jellyfin/jellyfin<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot warn"></span><span class="name">qbittorrent</span></div>
+          <div class="meta">imagem: qbittorrent/qbittorrent<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">lidarr</span></div>
+          <div class="meta">imagem: lidarr/lidarr<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">prowlarr</span></div>
+          <div class="meta">imagem: prowlarr/prowlarr<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">sonnar</span></div>
+          <div class="meta">imagem: sonnar/sonnar<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">radarr</span></div>
+          <div class="meta">imagem: radarr/radarr<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">pinchflat</span></div>
+          <div class="meta">imagem: pinchflat/pinchflat<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">pi-hole</span></div>
+          <div class="meta">imagem: pi-hole/pi-hole<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot off"></span><span class="name">homeassistent</span></div>
+          <div class="meta">imagem: homeassistent/homeassistent<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot warn"></span><span class="name">kindle-dashboard</span></div>
+          <div class="meta">imagem: kindle-dashboard/kindle-dashboard<br>uptime: X<br>porta: XXXX</div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot warn"></span><span class="name">mc-dashboard</span></div>
+          <div class="meta">imagem: mc-dashboard/mc-dashboard<br>uptime: X<br>porta: XXXX</div>
+        </div>
+      <div class="carousel-nav">
+        <button id="carPrev">‹</button>
+        <button id="carNext">›</button>
+      </div>
+    </div>
+
+    <p class="block-label">Acesso rápido</p>
+    <div class="services-grid">
+      <!-- Troque href, nome e imagem de cada serviço -->
+      <a class="service-btn" href="https://jellyfin.meudominio.lab" target="_blank" rel="noopener">
+        <div class="service-icon"><img src="https://www.google.com/s2/favicons?sz=64&domain=jellyfin.org" alt=""></div>
+        <span class="service-name">Jellyfin</span>
+        <span class="service-url">filmes.meudominio.lab</span>
+      </a>
+      <a class="service-btn" href="https://nuvem.meudominio.lab" target="_blank" rel="noopener">
+        <div class="service-icon"><img src="https://www.google.com/s2/favicons?sz=64&domain=nextcloud.com" alt=""></div>
+        <span class="service-name">Nextcloud</span>
+        <span class="service-url">nuvem.meudominio.lab</span>
+      </a>
+      <a class="service-btn" href="https://musica.meudominio.lab" target="_blank" rel="noopener">
+        <div class="service-icon"><img src="https://www.google.com/s2/favicons?sz=64&domain=navidrome.org" alt=""></div>
+        <span class="service-name">Navidrome</span>
+        <span class="service-url">musica.meudominio.lab</span>
+      </a>
+      <a class="service-btn" href="https://podcast.meudominio.lab" target="_blank" rel="noopener">
+        <div class="service-icon"><img src="https://www.google.com/s2/favicons?sz=64&domain=audiobookshelf.org" alt=""></div>
+        <span class="service-name">Audiobookshelf</span>
+        <span class="service-url">podcast.meudominio.lab</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 2: PGDT -->
+<section id="pgdt" class="project-section">
+  <div class="project-bg pgdt"></div>
+  <div class="project-content">
+    <div class="wrap">
+      <span class="tag-pill">Projeto TCG · Pior Gacha De Todos</span>
+      <h2 class="project-title">PGDT</h2>
+      <p class="project-desc">
+        Desenhe, batalhe, vença e colecione. Clique no link e saiba mais do projeto PGDT, faça parte e ajude essa ideia a crescer cada vez mais!
+      </p>
+      <a class="cta-btn pgdt" href="#" target="_blank" rel="noopener">
+        Apoiar o financiamento →
+      </a>
+      <div class="dev-badge"><span class="pulse"></span> em desenvolvimento</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 3: MONITORAMENTO REMOTO -->
+<section id="monitoramento" class="project-section">
+  <div class="project-bg mon"></div>
+  <div class="project-content">
+    <div class="wrap">
+      <span class="tag-pill">Projeto · Pesquisa</span>
+      <h2 class="project-title">Monitoramento Remoto</h2>
+      <p class="project-desc">
+        Projeto de pesquisa em monitoramento e sensioramento remoto, busca ajudar municipios a controlar arvores no municipio. Identificando podas, quedas e desmatamento. </br> Trabalhando junto à defesa civil, planejamento urbano e engenherios ambientais.
+      </p>
+      <a class="cta-btn mon" href="https://chatdireto.com/hiagorb" target="_blank" rel="noopener">
+        Entre em contato →
+      </a>
+      <div class="dev-badge"><span class="pulse"></span> em desenvolvimento / pesquisa</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="year"></span> Hiago Rodrigues Batista</p>
+  <p><a href="mailto:contato.hiagorb@gmail.com">contato.hiagorb@gmail.com</a></p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // tema
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  btn.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    root.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+  });
+
+  // carrossel
+  var car = document.getElementById('containerCarousel');
+  document.getElementById('carPrev').addEventListener('click', function(){
+    car.scrollBy({left: -240, behavior:'smooth'});
+  });
+  document.getElementById('carNext').addEventListener('click', function(){
+    car.scrollBy({left: 240, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
