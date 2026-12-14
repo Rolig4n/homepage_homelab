@@ -65,7 +65,7 @@
     border-bottom:1px solid var(--border);
   }
   .brand{ font-weight:700; letter-spacing:.5px; font-size:17px; display:flex; gap:8px; align-items:center;}
-  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent); box-shadow:0 0 10px var(--accent);}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent); box-shadow:0 0 10px var(--accent);animation: pulse-dot 2s infinite ease-in-out;}
   .nav-links{display:flex; gap:4px; list-style:none; margin:0; padding:0;}
   .nav-links a{
     padding:8px 14px; border-radius:999px; font-size:14px; font-weight:500;
@@ -111,7 +111,7 @@
     padding:16px;
   }
   .container-card .row{ display:flex; align-items:center; gap:10px; margin-bottom:10px;}
-  .status-dot{width:9px;height:9px;border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399;}
+  .status-dot{width:9px;height:9px;border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399;animation: pulse-dot 2s infinite ease-in-out;}
   .status-dot.warn{background:#fbbf24; box-shadow:0 0 8px #fbbf24;}
   .status-dot.off{background:#64748b; box-shadow:none;}
   .container-card .name{ font-weight:600; font-size:15px; }
@@ -192,6 +192,25 @@
     animation:pulse 1.6s infinite;
   }
   @keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+  
+  @keyframes pulse-dot {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 6px var(--accent);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.25);
+      box-shadow: 0 0 14px var(--accent), 0 0 22px var(--accent);
+      opacity: 0.85;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand .dot,
+    .brand .dot::after {
+      animation: none;
+    }
+  }
 
   footer{ padding:32px 24px; text-align:center; color:var(--text-dim); font-size:13px; font-family:var(--font-mono); }
 </style>
@@ -214,8 +233,6 @@
     <p class="eyebrow">Seção 01</p>
     <h1 class="section-title">Homelab</h1>
     <p class="section-sub">Visão geral dos containers em execução e acesso rápido aos serviços publicados.</p>
-    <h2 class="section-sub">Todos containers foram dimensionados e selecionados para operar de forma efiente para entregar, musica, filmes, podcast e armazenamento em nuvem.</h2>
-    <p class="section-sub">Com base em tutoriais no Youtube, posts no reddit e uma pesquisa na IA.</p>
 
     <p class="block-label">Containers rodando</p>
     <div class="carousel-wrap">
@@ -274,23 +291,31 @@
     <p class="block-label">Acesso rápido</p>
     <div class="services-grid">
       <!-- Troque href, nome e imagem de cada serviço -->
-      <a class="service-btn" href="https://jellyfin.meudominio.lab" target="_blank" rel="noopener">
-        <div class="service-icon"><img src="https://www.google.com/s2/favicons?sz=64&domain=jellyfin.org" alt=""></div>
+      <a class="service-btn" href="https://filmes.meudominio.lab" target="_blank" rel="noopener">
+        <div class="service-icon" style="color:#9d5bd2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard preview-icon"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg>
+        </div>
         <span class="service-name">Jellyfin</span>
         <span class="service-url">filmes.meudominio.lab</span>
       </a>
       <a class="service-btn" href="https://nuvem.meudominio.lab" target="_blank" rel="noopener">
-        <div class="service-icon"><img src="https://www.google.com/s2/favicons?sz=64&domain=nextcloud.com" alt=""></div>
+        <div class="service-icon" style="color:#13bef9">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud preview-icon"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/></svg>
+        </div>
         <span class="service-name">Nextcloud</span>
         <span class="service-url">nuvem.meudominio.lab</span>
       </a>
-      <a class="service-btn" href="https://musica.meudominio.lab" target="_blank" rel="noopener">
-        <div class="service-icon"><img src="https://www.google.com/s2/favicons?sz=64&domain=navidrome.org" alt=""></div>
+      <a class="service-btn" href="https://pihole.meudominio.lab" target="_blank" rel="noopener">
+        <div class="service-icon" style="color:#e34a95">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eighth-notes preview-icon"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg>
+        </div>
         <span class="service-name">Navidrome</span>
         <span class="service-url">musica.meudominio.lab</span>
       </a>
-      <a class="service-btn" href="https://podcast.meudominio.lab" target="_blank" rel="noopener">
-        <div class="service-icon"><img src="https://www.google.com/s2/favicons?sz=64&domain=audiobookshelf.org" alt=""></div>
+      <a class="service-btn" href="https://vault.meudominio.lab" target="_blank" rel="noopener">
+        <div class="service-icon" style="color:#f6a623">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rss preview-icon"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </div>
         <span class="service-name">Audiobookshelf</span>
         <span class="service-url">podcast.meudominio.lab</span>
       </a>
