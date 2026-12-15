@@ -138,7 +138,8 @@
   .status-dot.warn{background:#fbbf24; box-shadow:0 0 8px #fbbf24;}
   .status-dot.off{background:#64748b; box-shadow:none;}
   .container-card .name{ font-weight:600; font-size:15px; }
-  .container-card .meta{ font-family:var(--font-mono); font-size:12px; color:var(--text-dim); line-height:1.7;}
+  .container-card .meta{ font-family:var(--font-mono); font-size:12px; color:var(--text-dim); line-height:1.7;margin-top: 8px;display: flex;align-items: center;}
+  .version-badge {height: 20px;width: auto;display: block;}
   .carousel-nav{ display:flex; gap:8px; justify-content:flex-end; margin:-38px 4px 24px; position:relative; z-index:2;}
   .carousel-nav button{
     width:32px;height:32px;border-radius:50%; border:1px solid var(--border);
@@ -264,7 +265,7 @@
 <!-- SEÇÃO 1: HOMELAB -->
 <section id="homelab">
   <div class="wrap">
-    <p class="eyebrow">Seção 01</p>
+    <p class="eyebrow">Principal</p>
     <h1 class="section-title">Homelab</h1>
     <p class="section-sub">Visão geral dos containers em execução e acesso rápido aos serviços publicados.</p>
 
@@ -274,48 +275,73 @@
       <div class="carousel-track">
         <!-- Troque estes cards pelos seus containers reais -->
         <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">jellyfin</span></div>
-          <div class="meta">imagem: jellyfin/jellyfin<br>uptime: X<br>porta: XXXX</div>
+          <div class="row"></div>
         </div>
         <div class="container-card">
-          <div class="row"><span class="status-dot warn"></span><span class="name">qbittorrent</span></div>
-          <div class="meta">imagem: qbittorrent/qbittorrent<br>uptime: X<br>porta: XXXX</div>
+          <div class="row"><span class="status-dot"></span><span class="name">Jellyfin</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/jellyfin%2Fjellyfin-latest-00A4DC?logo=jellyfin" alt="Versão da imagem jellyfin/jellyfin"/>
+          </div>
         </div>
         <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">lidarr</span></div>
-          <div class="meta">imagem: lidarr/lidarr<br>uptime: X<br>porta: XXXX</div>
+          <div class="row"><span class="status-dot warn"></span><span class="name">qBittorrent</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Fqbittorent-latest-2F67BA?logo=qbittorrent&logoColor=2F67BA" alt="Versão da imagem linuxserver/qbittorrent"/>
+          </div>
         </div>
         <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">prowlarr</span></div>
-          <div class="meta">imagem: prowlarr/prowlarr<br>uptime: X<br>porta: XXXX</div>
+          <div class="row"><span class="status-dot"></span><span class="name">Pinchflat</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/keglin%2Fpinchflat-latest-inactive" alt="Versão da imagem keglin/pinchflat"/>
+          </div>
         </div>
         <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">sonnar</span></div>
-          <div class="meta">imagem: sonnar/sonnar<br>uptime: X<br>porta: XXXX</div>
+          <div class="row"><span class="status-dot"></span><span class="name">Pi-hole</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/pihole%2Fqpihole-latest-96060C?logo=pihole&logoColor=96060C" alt="Versão da imagem pihole/pihole"/>
+          </div>
         </div>
         <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">radarr</span></div>
-          <div class="meta">imagem: radarr/radarr<br>uptime: X<br>porta: XXXX</div>
-        </div>
-        <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">pinchflat</span></div>
-          <div class="meta">imagem: pinchflat/pinchflat<br>uptime: X<br>porta: XXXX</div>
-        </div>
-        <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">pi-hole</span></div>
-          <div class="meta">imagem: pi-hole/pi-hole<br>uptime: X<br>porta: XXXX</div>
-        </div>
-        <div class="container-card">
-          <div class="row"><span class="status-dot off"></span><span class="name">homeassistent</span></div>
-          <div class="meta">imagem: homeassistent/homeassistent<br>uptime: X<br>porta: XXXX</div>
+          <div class="row"><span class="status-dot off"></span><span class="name">Home Assistent</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Fhomeassistant-latest-18BCF2?logo=homeassistant&logoColor=18BCF2" alt="Versão da imagem linuxserver/homeassistant"/>
+          </div>
         </div>
         <div class="container-card">
           <div class="row"><span class="status-dot warn"></span><span class="name">kindle-dashboard</span></div>
-          <div class="meta">imagem: kindle-dashboard/kindle-dashboard<br>uptime: X<br>porta: XXXX</div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/ghui%2Fkindle--dashboard-latest-inactive" alt="Versão da imagem ghui/kindle-dashboard"/>
+          </div>
         </div>
         <div class="container-card">
           <div class="row"><span class="status-dot warn"></span><span class="name">mc-dashboard</span></div>
-          <div class="meta">imagem: mc-dashboard/mc-dashboard<br>uptime: X<br>porta: XXXX</div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/ghui%2Fmc--dashboard-latest-inactive" alt="Versão da imagem ghui/mc-dashboard"/>
+          </div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">Lidarr</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Flidarr-latest-00A65B" alt="Versão da imagem linuxserver/lidarr"/>
+          </div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">Prowlarr</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Fprowlarr-latest-E66000" alt="Versão da imagem linuxserver/prowlarr"/>
+          </div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">Sonnar</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Fsonarr-latest-2596BE?logo=Sonnar&logoColor=2596BE" alt="Versão da imagem linuxserver/sonarr"/>
+          </div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot"></span><span class="name">Radarr</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Fradarr-latest-FFCB3D?logo=radarr&logoColor=FFCB3D" alt="Versão da imagem linuxserver/radarr"/>
+          </div>
         </div>
       </div>
     </div>
@@ -399,7 +425,7 @@
 
 <footer>
   <p>© <span id="year"></span> Hiago Rodrigues Batista</p>
-  <p><a href="mailto:contato.hiagorb@gmail.com">contato.hiagorb@gmail.com</a></p>
+  <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail preview-icon"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" vector-effect="non-scaling-stroke"/><rect x="2" y="4" width="20" height="16" rx="2" vector-effect="non-scaling-stroke"/></svg> <a href="mailto:contato.hiagorb@gmail.com">contato.hiagorb@gmail.com</a></p>
 </footer>
 
 <script>
