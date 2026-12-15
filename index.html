@@ -100,11 +100,29 @@
   }
   .carousel-wrap{ position:relative; margin-bottom:52px;}
   .carousel{
-    display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
-    padding:4px 4px 14px; scrollbar-width:thin;
+    overflow: hidden;
+    padding:4px 4px 14px;
   }
-  .carousel::-webkit-scrollbar{height:6px;}
-  .carousel::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+  .carousel-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    animation: carouselAutoScroll 36s linear infinite alternate;
+  }
+  @keyframes carouselAutoScroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-100% + 100vw)); /* ajuste conforme a largura do seu container */
+    }
+  }
+  .carousel-wrap:hover .carousel-track,
+  .carousel-wrap:focus-within .carousel-track {
+    animation-play-state: paused;
+  }
+  /*.carousel::-webkit-scrollbar{height:6px;}
+  .carousel::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}*/
   .container-card{
     flex:0 0 220px; scroll-snap-align:start;
     background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
@@ -210,6 +228,9 @@
     .brand .dot::after {
       animation: none;
     }
+    .carousel-track {
+      animation: none;
+    }
   }
 
   footer{ padding:32px 24px; text-align:center; color:var(--text-dim); font-size:13px; font-family:var(--font-mono); }
@@ -236,7 +257,8 @@
 
     <p class="block-label">Containers rodando</p>
     <div class="carousel-wrap">
-      <div class="carousel" id="containerCarousel">
+    <div class="carousel" id="containerCarousel" tabindex="0">
+      <div class="carousel-track">
         <!-- Troque estes cards pelos seus containers reais -->
         <div class="container-card">
           <div class="row"><span class="status-dot"></span><span class="name">jellyfin</span></div>
@@ -282,11 +304,14 @@
           <div class="row"><span class="status-dot warn"></span><span class="name">mc-dashboard</span></div>
           <div class="meta">imagem: mc-dashboard/mc-dashboard<br>uptime: X<br>porta: XXXX</div>
         </div>
-      <div class="carousel-nav">
-        <button id="carPrev">‹</button>
-        <button id="carNext">›</button>
       </div>
     </div>
+
+    <div class="carousel-nav">
+      <button id="carPrev" type="button" aria-label="Anterior">‹</button>
+      <button id="carNext" type="button" aria-label="Próximo">›</button>
+    </div>
+  </div>
 
     <p class="block-label">Acesso rápido</p>
     <div class="services-grid">
