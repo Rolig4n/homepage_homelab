@@ -251,7 +251,7 @@
   <ul class="nav-links">
     <li><a href="#homelab">Homelab</a></li>
     <li><a href="#pgdt">PGDT</a></li>
-    <li><a href="#monitoramento">Projeto</a></li>
+    <li><a href="#monitoramento">Monitoramento</a></li>
   </ul>
   <button class="theme-btn" id="themeToggle" title="Alternar tema">🌓</button>
 </nav>
@@ -368,14 +368,14 @@
         <span class="service-name">Nextcloud</span>
         <span class="service-url">nuvem.meudominio.lab</span>
       </a>
-      <a class="service-btn" href="https://pihole.meudominio.lab" target="_blank" rel="noopener">
+      <a class="service-btn" href="https://musica.meudominio.lab" target="_blank" rel="noopener">
         <div class="service-icon" style="color:#e34a95">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eighth-notes preview-icon"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg>
         </div>
         <span class="service-name">Navidrome</span>
         <span class="service-url">musica.meudominio.lab</span>
       </a>
-      <a class="service-btn" href="https://vault.meudominio.lab" target="_blank" rel="noopener">
+      <a class="service-btn" href="https://podcast.meudominio.lab" target="_blank" rel="noopener">
         <div class="service-icon" style="color:#f6a623">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rss preview-icon"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
         </div>
@@ -412,7 +412,7 @@
       <span class="tag-pill">Projeto · Pesquisa</span>
       <h2 class="project-title">Monitoramento Remoto</h2>
       <p class="project-desc">
-        Projeto de pesquisa em monitoramento e sensioramento remoto, busca ajudar municipios a controlar arvores no municipio. Identificando podas, quedas e desmatamento. </br> Trabalhando junto à defesa civil, planejamento urbano e engenherios ambientais.
+        Projeto de pesquisa em monitoramento e sensioramento remoto, busca ajudar municipios a controlar arvores no municipio. Identificando podas, quedas e desmatamento. <br> Trabalhando junto à defesa civil, planejamento urbano e engenherios ambientais.
       </p>
       <a class="cta-btn mon" href="https://chatdireto.com/hiagorb" target="_blank" rel="noopener">
         Entre em contato →
@@ -436,15 +436,6 @@
   btn.addEventListener('click', function(){
     var cur = root.getAttribute('data-theme');
     root.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
-  });
-
-  // carrossel
-  var car = document.getElementById('containerCarousel');
-  document.getElementById('carPrev').addEventListener('click', function(){
-    car.scrollBy({left: -240, behavior:'smooth'});
-  });
-  document.getElementById('carNext').addEventListener('click', function(){
-    car.scrollBy({left: 240, behavior:'smooth'});
   });
 </script>
 </body>
