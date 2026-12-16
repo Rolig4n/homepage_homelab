@@ -17,7 +17,7 @@
     --border: #262c37;
     --text: #e7eaf0;
     --text-dim: #8d96a7;
-    --accent: #5eead4;
+    --accent: #38bdf8;
     --accent-2: #a78bfa;
     --accent-ho: #395272;
     --accent-pgdt: #f472b6;
@@ -66,7 +66,7 @@
     border-bottom:1px solid var(--border);
   }
   .brand{ font-weight:700; letter-spacing:.5px; font-size:17px; display:flex; gap:8px; align-items:center;}
-  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent); box-shadow:0 0 10px var(--accent);animation: pulse-dot 2s infinite ease-in-out;}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent); box-shadow:0 0 10px var(--accent); color:var(--accent); animation: pulse-dot 2s infinite ease-in-out;}
   .nav-links{display:flex; gap:4px; list-style:none; margin:0; padding:0;}
   .nav-links a{
     padding:8px 14px; border-radius:999px; font-size:14px; font-weight:500;
@@ -106,24 +106,37 @@
   .carousel-wrap{ position:relative; margin-bottom:52px;}
   .carousel{
     overflow: hidden;
-    container-type: inline-size;
     padding:4px 4px 14px;
   }
   .carousel-track {
     display: flex;
     gap: 14px;
     width: max-content;
-    animation: carouselAutoScroll 30s linear infinite alternate;
   }
-  .carousel-track--reverse {
-    animation-direction: alternate-reverse;
+  @supports (container-type: inline-size) {
+    .carousel{ container-type: inline-size; }
+    .carousel-track {
+      animation: carouselAutoScroll 30s linear infinite alternate;
+    }
+    .carousel-track--reverse {
+      animation-direction: alternate-reverse;
+    }
+  }
+  @supports not (container-type: inline-size) {
+    .carousel{
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+    }
+    .container-card{ scroll-snap-align: start; }
   }
   @keyframes carouselAutoScroll {
     0%   { transform: translateX(max(0px, calc(100cqw - 100%))); }
     100% { transform: translateX(min(0px, calc(100cqw - 100%))); }
   }
   .carousel-wrap:hover .carousel-track,
-  .carousel-wrap:focus-within .carousel-track {
+  .carousel-wrap:focus-within .carousel-track,
+  .carousel-wrap.is-touch-paused .carousel-track {
     animation-play-state: paused;
   }
   .container-card{
@@ -132,10 +145,10 @@
     padding:16px;
   }
   .container-card .row{ display:flex; align-items:center; gap:10px; margin-bottom:10px;}
-  .status-dot{width:9px;height:9px;border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399;animation: pulse-dot 2s infinite ease-in-out;}
-  .status-dot.warn{background:#fbbf24; box-shadow:0 0 8px #fbbf24;}
-  .status-dot.err{background:#fb2424; box-shadow:0 0 8px rgb(209, 31, 31);}
-  .status-dot.off{background:#64748b; box-shadow:none;}
+  .status-dot{width:9px;height:9px;border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399; color:#34d399; animation: pulse-dot 2s infinite ease-in-out;}
+  .status-dot.warn{background:#fbbf24; box-shadow:0 0 8px #fbbf24; color:#fbbf24;}
+  .status-dot.err{background:#fb2424; box-shadow:0 0 8px rgb(209, 31, 31); color:rgb(209, 31, 31);}
+  .status-dot.off{background:#64748b; box-shadow:none; color:#64748b; animation:none;}
   .container-card .name{ font-weight:600; font-size:15px; }
   .container-card .meta{ font-family:var(--font-mono); font-size:12px; color:var(--text-dim); line-height:1.7;margin-top: 8px;display: flex;align-items: center;}
   .version-badge {height: 20px;width: auto;display: block;}
@@ -222,12 +235,12 @@
   @keyframes pulse-dot {
     0%, 100% {
       transform: scale(1);
-      box-shadow: 0 0 6px var(--accent);
+      box-shadow: 0 0 6px currentColor;
       opacity: 1;
     }
     50% {
       transform: scale(1.25);
-      box-shadow: 0 0 14px var(--accent), 0 0 22px var(--accent);
+      box-shadow: 0 0 14px currentColor, 0 0 22px currentColor;
       opacity: 0.85;
     }
   }
@@ -424,11 +437,19 @@
 
 <footer>
   <p>© <span id="year"></span> Hiago Rodrigues Batista</p>
-  <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail preview-icon"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" vector-effect="non-scaling-stroke"/><rect x="2" y="4" width="20" height="16" rx="2" vector-effect="non-scaling-stroke"/></svg> <a href="mailto:contato.hiagorb@gmail.com">contato.hiagorb@gmail.com</a></p>
+  <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail preview-icon"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" vector-effect="non-scaling-stroke"/><rect x="2" y="4" width="20" height="16" rx="2" vector-effect="non-scaling-stroke"/></svg> <a href="#" id="contactEmail" data-u="contato.hiagorb" data-d="gmail.com">(carregando contato…)</a></p>
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function () {
+    var link = document.getElementById('contactEmail');
+    if (!link) return;
+    var address = link.dataset.u + '@' + link.dataset.d;
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+  })();
 
   // tema
   var root = document.documentElement;
@@ -436,6 +457,21 @@
   btn.addEventListener('click', function(){
     var cur = root.getAttribute('data-theme');
     root.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+  });
+
+  document.querySelectorAll('.carousel-wrap').forEach(function (wrap) {
+    var resumeTimer = null;
+
+    function pause() {
+      wrap.classList.add('is-touch-paused');
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () {
+        wrap.classList.remove('is-touch-paused');
+      }, 4000);
+    }
+
+    wrap.addEventListener('touchstart', pause, { passive: true });
+    wrap.addEventListener('touchmove', pause, { passive: true });
   });
 </script>
 </body>
