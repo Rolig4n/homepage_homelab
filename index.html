@@ -106,21 +106,21 @@
   .carousel-wrap{ position:relative; margin-bottom:52px;}
   .carousel{
     overflow: hidden;
+    container-type: inline-size;
     padding:4px 4px 14px;
   }
   .carousel-track {
     display: flex;
     gap: 14px;
     width: max-content;
-    animation: carouselAutoScroll 36s linear infinite alternate;
+    animation: carouselAutoScroll 30s linear infinite alternate;
+  }
+  .carousel-track--reverse {
+    animation-direction: alternate-reverse;
   }
   @keyframes carouselAutoScroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(calc(-100% + 100vw)); /* ajuste conforme a largura do seu container */
-    }
+    0%   { transform: translateX(max(0px, calc(100cqw - 100%))); }
+    100% { transform: translateX(min(0px, calc(100cqw - 100%))); }
   }
   .carousel-wrap:hover .carousel-track,
   .carousel-wrap:focus-within .carousel-track {
@@ -134,6 +134,7 @@
   .container-card .row{ display:flex; align-items:center; gap:10px; margin-bottom:10px;}
   .status-dot{width:9px;height:9px;border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399;animation: pulse-dot 2s infinite ease-in-out;}
   .status-dot.warn{background:#fbbf24; box-shadow:0 0 8px #fbbf24;}
+  .status-dot.err{background:#fb2424; box-shadow:0 0 8px rgb(209, 31, 31);}
   .status-dot.off{background:#64748b; box-shadow:none;}
   .container-card .name{ font-weight:600; font-size:15px; }
   .container-card .meta{ font-family:var(--font-mono); font-size:12px; color:var(--text-dim); line-height:1.7;margin-top: 8px;display: flex;align-items: center;}
@@ -266,10 +267,6 @@
     <div class="carousel-wrap">
     <div class="carousel" id="containerCarousel" tabindex="0">
       <div class="carousel-track">
-        <!-- Troque estes cards pelos seus containers reais -->
-        <div class="container-card">
-          <div class="row"></div>
-        </div>
         <div class="container-card">
           <div class="row"><span class="status-dot"></span><span class="name">Jellyfin</span></div>
           <div class="meta">
@@ -289,12 +286,6 @@
           </div>
         </div>
         <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">Pi-hole</span></div>
-          <div class="meta">
-            <img class="version-badge" src="https://img.shields.io/badge/pihole%2Fqpihole-latest-96060C?logo=pihole&logoColor=96060C" alt="Versão da imagem pihole/pihole"/>
-          </div>
-        </div>
-        <div class="container-card">
           <div class="row"><span class="status-dot off"></span><span class="name">Home Assistent</span></div>
           <div class="meta">
             <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Fhomeassistant-latest-18BCF2?logo=homeassistant&logoColor=18BCF2" alt="Versão da imagem linuxserver/homeassistant"/>
@@ -303,17 +294,37 @@
         <div class="container-card">
           <div class="row"><span class="status-dot warn"></span><span class="name">kindle-dashboard</span></div>
           <div class="meta">
-            <img class="version-badge" src="https://img.shields.io/badge/ghui%2Fkindle--dashboard-latest-inactive" alt="Versão da imagem ghui/kindle-dashboard"/>
+            <img class="version-badge" src="https://img.shields.io/badge/ghcr%2Fkindle--dashboard-latest-inactive" alt="Versão da imagem ghcr/kindle-dashboard"/>
           </div>
         </div>
         <div class="container-card">
           <div class="row"><span class="status-dot warn"></span><span class="name">mc-dashboard</span></div>
           <div class="meta">
-            <img class="version-badge" src="https://img.shields.io/badge/ghui%2Fmc--dashboard-latest-inactive" alt="Versão da imagem ghui/mc-dashboard"/>
+            <img class="version-badge" src="https://img.shields.io/badge/ghcr%2Fmc--dashboard-latest-inactive" alt="Versão da imagem ghcr/mc-dashboard"/>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-track carousel-track--reverse">
+        <div class="container-card">
+          <div class="row"><span class="status-dot err"></span><span class="name">Pi-hole</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/pihole%2Fqpihole-latest-96060C?logo=pihole&logoColor=96060C" alt="Versão da imagem pihole/pihole"/>
           </div>
         </div>
         <div class="container-card">
-          <div class="row"><span class="status-dot"></span><span class="name">Lidarr</span></div>
+          <div class="row"><span class="status-dot"></span><span class="name">Raspclimpy</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/ghcr%2Fraspclimpy-latest-inactive" alt="Versão da imagem ghcr/raspclimpy"/>
+          </div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot warn"></span><span class="name">Node-RED</span></div>
+          <div class="meta">
+            <img class="version-badge" src="https://img.shields.io/badge/nodered%2Fnode--red-latest-8F0000?logo=nodered&logoColor=8F0000" alt="Versão da imagem nodered/node-red"/>
+          </div>
+        </div>
+        <div class="container-card">
+          <div class="row"><span class="status-dot off"></span><span class="name">Lidarr</span></div>
           <div class="meta">
             <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Flidarr-latest-00A65B" alt="Versão da imagem linuxserver/lidarr"/>
           </div>
@@ -335,9 +346,6 @@
           <div class="meta">
             <img class="version-badge" src="https://img.shields.io/badge/linuxserver%2Fradarr-latest-FFCB3D?logo=radarr&logoColor=FFCB3D" alt="Versão da imagem linuxserver/radarr"/>
           </div>
-        </div>
-        <div class="container-card">
-          <div class="row"></div>
         </div>
       </div>
     </div>
